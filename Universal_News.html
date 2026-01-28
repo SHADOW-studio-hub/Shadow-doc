@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Video & News Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input, select, button {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      background: #ff4757;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.85;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      border: none;
+      background: #000;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 12px;
+    }
+    a {
+      color: #1e90ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Universal Video & News Hub</h1>
+    <p>Watch videos or read news from anywhere using one search</p>
+  </header>  <div class="search-box">
+    <input type="text" id="query" placeholder="Search videos or news..." />
+    <select id="type">
+      <option value="youtube">YouTube Video</option>
+      <option value="news">News (Google News)</option>
+    </select>
+    <button onclick="search()">Search</button>
+    <br>
+    <p style="color:green">Created by SHADOW-studio-hub</p>
+  </div>  <div class="content" id="results"></div>  <script>
+    function search() {
+      const q = document.getElementById('query').value.trim();
+      const type = document.getElementById('type').value;
+      const results = document.getElementById('results');
+      results.innerHTML = '';
+
+      if (!q) {
+        alert('Please enter something to search');
+        return;
+      }
+
+      if (type === 'youtube') {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(q)}`;
+        results.appendChild(iframe);
+      }
+
+      if (type === 'news') {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>News results for: "${q}"</h3>
+          <p>Click below to read latest news from Google News</p>
+          <a target="_blank" href="https://news.google.com/search?q=${encodeURIComponent(q)}">Open Google News</a>
+        `;
+        results.appendChild(card);
+      }
+    }
+  </script></body>
+</html>
